@@ -96,11 +96,22 @@ download_dataset() {
             hf download "aialliance/spacenet2" "spacenet2_stats_clip_rescale.json" --repo-type=dataset --local-dir "$target_dir"
             hf download "aialliance/spacenet2" "README.md" --repo-type=dataset --local-dir "$target_dir"
             ;;
+        "spacenet6")
+            # Stats live in geobench_v2.datasets.spacenet6.GeoBenchSpaceNet6.normalization_stats.
+            hf download "aialliance/spacenet6" "geobench_spacenet6.0000.part.tortilla" --repo-type=dataset --local-dir "$target_dir"
+            hf download "aialliance/spacenet6" "geobench_spacenet6.0001.part.tortilla" --repo-type=dataset --local-dir "$target_dir"
+            hf download "aialliance/spacenet6" "README.md" --repo-type=dataset --local-dir "$target_dir"
+            ;;
         "spacenet7")
             hf download "aialliance/spacenet7" "geobench_spacenet7.tortilla" --repo-type=dataset --local-dir "$target_dir" 
             hf download "aialliance/spacenet7" "spacenet7_stats_satmae.json" --repo-type=dataset --local-dir "$target_dir"
             hf download "aialliance/spacenet7" "spacenet7_stats_clip_rescale.json" --repo-type=dataset --local-dir "$target_dir"
             hf download "aialliance/spacenet7" "README.md" --repo-type=dataset --local-dir "$target_dir"
+            ;;
+        "spacenet8")
+            # Stats live in geobench_v2.datasets.spacenet8.GeoBenchSpaceNet8.normalization_stats.
+            hf download "aialliance/spacenet8" "geobench_spacenet8.tortilla" --repo-type=dataset --local-dir "$target_dir"
+            hf download "aialliance/spacenet8" "README.md" --repo-type=dataset --local-dir "$target_dir"
             ;;
         "substation")
             hf download "aialliance/substation" "geobench_substation.tortilla" --repo-type=dataset --local-dir "$target_dir" 
@@ -134,7 +145,7 @@ download_dataset() {
             ;;
         *)
             echo "Error: Unknown dataset '$dataset_name'"
-            echo "Available: benv2, biomassters, burn_scars, caffe, cloudsen12, dynamic_earthnet, everwatch, flair2, fotw, kuro_siwo, pastis, spacenet2, spacenet7, substation, treesatai, so2sat, forestnet, nzcattle"
+            echo "Available: benv2, biomassters, burn_scars, caffe, cloudsen12, dynamic_earthnet, everwatch, flair2, fotw, kuro_siwo, pastis, spacenet2, spacenet6, spacenet7, spacenet8, substation, treesatai, so2sat, forestnet, nzcattle"
             exit 1
             ;;
     esac
@@ -142,7 +153,7 @@ download_dataset() {
     echo "=== Completed ${dataset_name} ==="
 }
 
-ALL_DATASETS=("benv2" "biomassters" "burn_scars" "caffe" "cloudsen12" "dynamic_earthnet" "everwatch" "flair2" "fotw" "kuro_siwo" "pastis" "spacenet2" "spacenet7" "substation" "treesatai" "forestnet" "so2sat" "nzcattle")
+ALL_DATASETS=("benv2" "biomassters" "burn_scars" "caffe" "cloudsen12" "dynamic_earthnet" "everwatch" "flair2" "fotw" "kuro_siwo" "pastis" "spacenet2" "spacenet6" "spacenet7" "spacenet8" "substation" "treesatai" "forestnet" "so2sat" "nzcattle")
 
 # Main execution
 if [[ $# -eq 0 ]]; then
